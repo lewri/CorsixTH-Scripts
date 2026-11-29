@@ -1,4 +1,5 @@
 #!/bin/bash
+#git clone https://aur.archlinux.org/corsix-th.git
 
 # Enable strict error handling to immediately exit on failures or unset variables
 set -euo pipefail
