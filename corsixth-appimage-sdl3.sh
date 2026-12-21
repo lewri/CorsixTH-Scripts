@@ -40,7 +40,7 @@ apt-get install -y \
     libavutil-dev libavcodec-dev libavdevice-dev libcurl4-openssl-dev libfreetype-dev libflac++-dev \
     libfluidsynth-dev liblua5.4-dev lua5.4 libmikmod-dev libmpg123-dev libogg-dev \
     libswresample-dev libswscale-dev libvorbis-dev lua-filesystem luarocks libwhereami-dev \
-    librtmidi-dev libjack-jackd2-0 zlib1g wget pkg-config \
+    librtmidi-dev libjack-jackd2-0 zlib1g libzstd-dev wget pkg-config \
     libasound2-dev libpulse-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
     libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev \
 

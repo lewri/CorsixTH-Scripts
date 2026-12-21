@@ -123,6 +123,7 @@ jobs:
             luarocks \
             wget \
             zlib1g \
+            libzstd-dev \
             pkg-config \
             libasound2-dev \
             libpulse-dev \
