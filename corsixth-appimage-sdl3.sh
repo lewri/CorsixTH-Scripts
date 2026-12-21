@@ -1,5 +1,5 @@
 #!/bin/bash
-## This runs suitably on LXC Ubuntu 26.10. Not currently tested on any other format/distro
+## This runs suitably on LXC Ubuntu 24.04. Not currently tested on any other format/distro
 ## NOTE: Not suitable for use on Corsix-TH versions prior to v0.71.0 (or pre PR3436)!
 
 set -euo pipefail
@@ -38,9 +38,34 @@ fi
 apt-get install -y \
     build-essential cmake doxygen ffmpeg graphviz libavfilter-dev libavformat-dev \
     libavutil-dev libavcodec-dev libavdevice-dev libcurl4-openssl-dev libfreetype-dev libflac++-dev \
-    libfluidsynth-dev liblua5.4-dev lua5.4 libmikmod-dev libmpg123-dev libogg-dev libsdl3-dev \
+    libfluidsynth-dev liblua5.4-dev lua5.4 libmikmod-dev libmpg123-dev libogg-dev \
     libswresample-dev libswscale-dev libvorbis-dev lua-filesystem luarocks libwhereami-dev \
-    librtmidi-dev libjack-jackd2-0 zlib1g wget
+    librtmidi-dev libjack-jackd2-0 zlib1g wget pkg-config \
+    libasound2-dev libpulse-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+    libxfixes-dev libxi-dev libxss-dev libxkbcommon-dev libwayland-dev \
+    libegl1-mesa-dev libgl1-mesa-dev libudev-dev libdbus-1-dev
+
+# Build and install SDL3 (latest release)
+# Important! CorsixTH's currently fetches SDL3_Mixer uses 3.2.4 which
+# may become incompatible with newer SDL3 releases.
+sdl_repo="https://github.com/libsdl-org/SDL.git"
+sdl_version=$(git ls-remote --tags --refs "$sdl_repo" 'release-3.*' |
+    awk '{print $2}' |
+    sed 's|refs/tags/||' |
+    grep -E '^release-3\.[0-9]+\.[0-9]+$' |
+    sort -V |
+    tail -n 1)
+
+echo "Building SDL3 $sdl_version..."
+git clone "$sdl_repo" --branch "$sdl_version" --depth 1 SDL3
+cmake -S SDL3 -B SDL3/build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr/local \
+    -DSDL_TESTS=OFF \
+    -DSDL_EXAMPLES=OFF
+cmake --build SDL3/build --parallel "$(nproc)"
+cmake --install SDL3/build
+ldconfig
 
 ## Clone repo
 # Clone with specified version set with $ver
@@ -91,7 +116,8 @@ wget https://github.com/Jacalz/fluid-soundfont/raw/master/SF3/FluidR3.sf3 -P ../
     --output appimage \
     --desktop-file ../AppDir/usr/share/applications/com.corsixth.corsixth.desktop \
     --icon-file ../AppDir/usr/share/icons/hicolor/scalable/apps/corsix-th.svg \
-    --library=/usr/lib/x86_64-linux-gnu/libjack.so.0
+    --library=/usr/lib/x86_64-linux-gnu/libjack.so.0 \
+    --library=/usr/local/lib/libSDL3.so.0
 
 # Rename
 if [ -n "$ver" ]
