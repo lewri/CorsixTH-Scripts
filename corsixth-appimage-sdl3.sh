@@ -89,6 +89,7 @@ cd build || exit 1
 cmake \
     -DCMAKE_INSTALL_PREFIX=../AppDir/usr \
     -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_FLAGS=-fpermissive \
     -DSEARCH_LOCAL_DATADIRS=ON \
     -DUSE_SOURCE_DATADIRS=OFF \
     -DLUA_INCLUDE_DIR='/usr/include/lua5.4' \
