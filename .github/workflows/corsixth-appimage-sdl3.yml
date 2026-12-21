@@ -230,6 +230,8 @@ jobs:
         shell: bash
         working-directory: CorsixTH/build
         run: |
+          mixer_lib=$(find . -name 'libSDL3_mixer.so.0' -print -quit)
+          export LD_LIBRARY_PATH="$(dirname "$mixer_lib"):${LD_LIBRARY_PATH:-}"
           ./linuxdeploy-x86_64.AppImage \
             --appdir ../AppDir \
             --output appimage \

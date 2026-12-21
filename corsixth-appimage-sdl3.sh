@@ -112,6 +112,10 @@ cp  /usr/lib/x86_64-linux-gnu/lua/5.4/lfs.so \
 ../AppDir/usr/share/corsix-th/
 wget https://github.com/Jacalz/fluid-soundfont/raw/master/SF3/FluidR3.sf3 -P ../AppDir/usr/share/corsix-th
 
+# Make SDL3_mixer discoverable by linuxdeploy
+mixer_lib=$(find . -name 'libSDL3_mixer.so.0' -print -quit)
+export LD_LIBRARY_PATH="$(dirname "$mixer_lib"):${LD_LIBRARY_PATH:-}"
+
 # Make .appimage
 ./linuxdeploy-x86_64.AppImage \
     --appdir ../AppDir \
