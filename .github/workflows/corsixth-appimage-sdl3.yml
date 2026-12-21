@@ -62,6 +62,30 @@ jobs:
         run: |
           echo "yyyymmdd=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
 
+      - name: Install Git
+        shell: bash
+        run: |
+          apt-get update && apt-get install -y git ca-certificates
+
+      - name: Validate requested branch or tag exists
+        shell: bash
+        run: |
+          repo_url="https://github.com/${{ steps.inputs.outputs.fork }}/CorsixTH.git"
+          ref="${{ steps.inputs.outputs.ref }}"
+
+          if git ls-remote --exit-code --heads "$repo_url" "$ref" >/dev/null 2>&1; then
+            echo "'$ref' exists as a branch."
+            exit 0
+          fi
+
+          if git ls-remote --exit-code --tags "$repo_url" "$ref" >/dev/null 2>&1; then
+            echo "'$ref' exists as a tag."
+            exit 0
+          fi
+
+          echo "Error: '$ref' is neither a branch nor a tag in $repo_url"
+          exit 1
+
       - name: Install build dependencies
         shell: bash
         run: |
@@ -74,7 +98,6 @@ jobs:
             doxygen \
             ffmpeg \
             file \
-            git \
             graphviz \
             libavfilter-dev \
             libavformat-dev \
@@ -117,25 +140,6 @@ jobs:
             libgl1-mesa-dev \
             libudev-dev \
             libdbus-1-dev
-
-      - name: Validate requested branch or tag exists
-        shell: bash
-        run: |
-          repo_url="https://github.com/${{ steps.inputs.outputs.fork }}/CorsixTH.git"
-          ref="${{ steps.inputs.outputs.ref }}"
-
-          if git ls-remote --exit-code --heads "$repo_url" "$ref" >/dev/null 2>&1; then
-            echo "'$ref' exists as a branch."
-            exit 0
-          fi
-
-          if git ls-remote --exit-code --tags "$repo_url" "$ref" >/dev/null 2>&1; then
-            echo "'$ref' exists as a tag."
-            exit 0
-          fi
-
-          echo "Error: '$ref' is neither a branch nor a tag in $repo_url"
-          exit 1
 
       - name: Build and install SDL3
         shell: bash
