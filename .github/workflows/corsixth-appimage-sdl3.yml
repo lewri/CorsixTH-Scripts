@@ -159,6 +159,7 @@ jobs:
           git clone "$sdl_repo" --branch "$sdl_version" --depth 1 SDL3
           cmake -S SDL3 -B SDL3/build \
               -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_DISABLE_FIND_PACKAGE_FluidSynth=TRUE \
               -DCMAKE_INSTALL_PREFIX=/usr/local \
               -DSDL_TESTS=OFF \
               -DSDL_EXAMPLES=OFF
