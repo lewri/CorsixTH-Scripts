@@ -43,7 +43,6 @@ apt-get install -y \
     librtmidi-dev libjack-jackd2-0 zlib1g libzstd-dev wget pkg-config \
     libasound2-dev libpulse-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
     libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev \
-
     libegl1-mesa-dev libgl1-mesa-dev libudev-dev libdbus-1-dev
 
 # Build and install SDL3 (latest release)

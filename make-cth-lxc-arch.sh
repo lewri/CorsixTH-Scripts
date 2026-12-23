@@ -17,7 +17,7 @@ fi
 echo "➜ Creating new container..."
 lxc-create -n "$CONTAINER_NAME" -t download -- \
   --dist ubuntu \
-  --release stonking \
+  --release noble \
   --arch amd64
 
 # Add FUSE configuration
