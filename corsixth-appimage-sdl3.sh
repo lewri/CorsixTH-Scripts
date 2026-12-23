@@ -84,17 +84,24 @@ fi
 cd CorsixTH || exit 1
 
 # Compile
+# CorsixTH only added workaround for ffmpeg < 7 on 2026123,
+# if running a build before that use -DCMAKE_CXX_FLAGS=-fpermissive
+# There is also a fluidsynth bug in 24.04 that causes build to fail with cmake find
+fluidsynth_args=()
+if [ "$(. /etc/os-release; printf %s "$VERSION_ID")" = "24.04" ]; then
+  fluidsynth_args=(-DCMAKE_DISABLE_FIND_PACKAGE_FluidSynth=TRUE)
+fi
 mkdir build
 cd build || exit 1
 cmake \
     -DCMAKE_INSTALL_PREFIX=../AppDir/usr \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_CXX_FLAGS=-fpermissive \
     -DSEARCH_LOCAL_DATADIRS=ON \
     -DUSE_SOURCE_DATADIRS=OFF \
     -DLUA_INCLUDE_DIR='/usr/include/lua5.4' \
     -DLUA_LIBRARY='/usr/lib/x86_64-linux-gnu/liblua5.4.so' \
     -DCMAKE_INSTALL_RPATH='\$ORIGIN/../lib' \
+    "${fluidsynth_args[@]}" \
     -DFETCH_UNICODE_FONT=ON \
     -DFETCH_SDL_MIXER=ON \
     ..
